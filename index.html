@@ -1,524 +1,312 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Расписание уроков — 7В</title>
-  <meta id="theme-color-meta" name="theme-color" content="#090b14">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
-  <style>
-    :root {
-      --bg: #090b14;
-      --surface: #121626;
-      --surface-2: #181e33;
-      --text: #f3f5ff;
-      --muted: #98a2c2;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent-1: #6d4aff;
-      --accent-2: #3867ff;
-      --pill-bg: rgba(255, 255, 255, 0.06);
-      --food-bg: rgba(180, 95, 30, 0.22);
-      --food-badge: #d9822b;
-      --ok: #34d399;
-    }
-
-    body.light {
-      --bg: #eef2fb;
-      --surface: #ffffff;
-      --surface-2: #e4e9f7;
-      --text: #11162a;
-      --muted: #5b6482;
-      --border: rgba(17, 22, 42, 0.1);
-      --accent-1: #6342ff;
-      --accent-2: #2f6bff;
-      --pill-bg: rgba(17, 22, 42, 0.06);
-      --food-bg: rgba(217, 130, 43, 0.16);
-      --food-badge: #b45f1e;
-      --ok: #059669;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      min-height: 100vh;
-      padding: 16px 14px 36px;
-    }
-
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .grade-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 20px;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .title {
-      font-size: 24px;
-      line-height: 1.08;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin-top: 4px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .chip, .icon-btn {
-      height: 36px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 11px;
-      cursor: pointer;
-    }
-
-    .icon-btn {
-      width: 36px;
-      padding: 0;
-      font-size: 16px;
-    }
-
-    .status-card {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      border-radius: 22px;
-      padding: 18px;
-      color: #fff;
-      margin-bottom: 14px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-
-    .status-heading {
-      font-size: 22px;
-      font-weight: 800;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .status-sub {
-      font-size: 14px;
-      line-height: 1.4;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .days-bar {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 6px;
-      margin-bottom: 14px;
-    }
-
-    .day-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 14px;
-      padding: 10px 6px;
-      border-radius: 13px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .day-btn.active {
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #fff;
-    }
-
-    .day-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.8;
-    }
-
-    .lessons {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .item-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .item-card.food {
-      background: var(--food-bg);
-    }
-
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .num-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .num-box strong {
-      font-size: 15px;
-      line-height: 1.1;
-    }
-
-    .num-box span {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    .lesson-name {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .lesson-time {
-      margin-top: 3px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #6ea8ff;
-    }
-
-    body.light .lesson-time {
-      color: #2f5be0;
-    }
-
-    .lesson-teacher {
-      margin-top: 2px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .room-tag {
-      background: var(--pill-bg);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .item-card.food .room-tag {
-      background: rgba(217, 130, 43, 0.25);
-      color: var(--food-badge);
-    }
-
-    .sub-note {
-      margin-top: 6px;
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--ok);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-    }
-
-    .empty-day {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-    }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <div class="top-bar">
-      <div class="brand">
-        <div class="grade-badge">7В</div>
-        <div>
-          <div class="title">Расписание<br>уроков</div>
-          <div class="subtitle" id="header-meta">2 смена • декабря</div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <div class="chip" id="clock">00:00:00</div>
-        <button class="chip" id="subgroup-btn" type="button" title="Переключить подгруппу">1/2 пгр</button>
-        <button class="icon-btn" id="theme-btn" type="button" title="Сменить тему">☀️</button>
-      </div>
-    </div>
-
-    <div class="status-card">
-      <div class="status-pill">
-        <span class="dot"></span>
-        <span id="status-badge">Учебный день завершён</span>
-      </div>
-      <div class="status-heading" id="status-heading">Уроки на сегодня закончились!</div>
-      <div class="status-sub" id="status-sub">Выберите день ниже, чтобы посмотреть расписание</div>
-    </div>
-
-    <div class="days-bar" id="days-bar"></div>
-    <div class="lessons" id="lessons-list"></div>
-  </div>
-
-  <script>
-    const DAYS = [
-      { key: 'mon', short: 'Пн', full: 'Понедельник', jsDay: 1 },
-      { key: 'tue', short: 'Вт', full: 'Вторник', jsDay: 2 },
-      { key: 'wed', short: 'Ср', full: 'Среда', jsDay: 3 },
-      { key: 'thu', short: 'Чт', full: 'Четверг', jsDay: 4 },
-      { key: 'fri', short: 'Пт', full: 'Пятница', jsDay: 5 }
-    ];
-
-    const SCHEDULE = {
-      mon: [],
-      tue: [
-        { num: 7, name: 'География', start: '13:25', end: '14:05', teacher: 'Марченко Е.В.', room: 'каб. 203с' },
-        { type: 'food', name: 'Льготное питание', start: '14:00', end: '14:15', room: 'Столовая' },
-        { num: 8, name: 'История', start: '14:15', end: '14:55', teacher: 'Колтышева Е.Н.', room: 'каб. 324' },
-        { num: 9, name: 'Геометрия', start: '15:05', end: '15:45', teacher: 'Расулов Р.А.', room: 'каб. 319.1', note: '15:40–15:55 столовая' }
-      ],
-      wed: [],
-      thu: [],
-      fri: []
-    };
-
-    function syncSystemThemeColor() {
-      const bgColor = getComputedStyle(document.body).backgroundColor;
-      const meta = document.getElementById('theme-color-meta');
-      if (meta && bgColor) {
-        meta.setAttribute('content', bgColor);
-      }
-    }
-
-    let currentTheme = localStorage.getItem('theme_7v') || 'dark';
-    let currentSubgroup = localStorage.getItem('subgroup_7v') || 'all';
-    let selectedDay = 'tue';
-
-    function applyTheme() {
-      document.body.classList.toggle('light', currentTheme === 'light');
-      document.getElementById('theme-btn').textContent = currentTheme === 'light' ? '🌙' : '☀️';
-      syncSystemThemeColor();
-    }
-
-    function updateSubgroupLabel() {
-      const btn = document.getElementById('subgroup-btn');
-      if (currentSubgroup === 'all') btn.textContent = '1/2 пгр';
-      else if (currentSubgroup === '1') btn.textContent = '1 пгр';
-      else btn.textContent = '2 пгр';
-    }
-
-    function renderDaysBar() {
-      const bar = document.getElementById('days-bar');
-      bar.innerHTML = '';
-      DAYS.forEach(day => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'day-btn' + (day.key === selectedDay ? ' active' : '');
-        btn.innerHTML = `<span>${day.short}</span><span class="day-dot"></span>`;
-        btn.addEventListener('click', () => {
-          selectedDay = day.key;
-          renderDaysBar();
-          renderLessons();
-          updateStatusCard();
-        });
-        bar.appendChild(btn);
-      });
-    }
-
-    function renderLessons() {
-      const list = document.getElementById('lessons-list');
-      const items = SCHEDULE[selectedDay] || [];
-      list.innerHTML = '';
-
-      if (!items.length) {
-        list.innerHTML = `<div class="empty-day">На этот день уроки пока не заполнены</div>`;
-        return;
-      }
-
-      items.forEach(item => {
-        const card = document.createElement('div');
-        if (item.type === 'food') {
-          card.className = 'item-card food';
-          card.innerHTML = `
-            <div class="item-left">
-              <div class="num-box"><strong>🍽️</strong></div>
-              <div>
-                <div class="lesson-name">${item.name}</div>
-                <div class="lesson-time">${item.start} – ${item.end}</div>
-              </div>
-            </div>
-            <div class="room-tag">${item.room}</div>
-          `;
-        } else {
-          card.className = 'item-card';
-          const pgrText = currentSubgroup === 'all' ? item.teacher : `${item.teacher} • Пгр ${currentSubgroup}`;
-          card.innerHTML = `
-            <div class="item-left">
-              <div class="num-box"><strong>${item.num}</strong><span>УРОК</span></div>
-              <div>
-                <div class="lesson-name">${item.name}</div>
-                <div class="lesson-time">${item.start} – ${item.end}</div>
-                <div class="lesson-teacher">${pgrText}</div>
-                ${item.note ? `<div class="sub-note">🍽️ ${item.note}</div>` : ''}
-              </div>
-            </div>
-            <div class="room-tag">${item.room}</div>
-          `;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание 7В — Вторая смена</title>
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
         }
-        list.appendChild(card);
-      });
-    }
+    </script>
+    <style>
+        /* Плавная прокрутка и кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
 
-    function toMinutes(hhmm) {
-      const [h, m] = hhmm.split(':').map(Number);
-      return h * 60 + m;
-    }
+    <!-- Главный контейнер виджета -->
+    <div class="max-w-xl mx-auto px-4 py-6 sm:py-8 flex flex-col gap-5">
 
-    function updateStatusCard() {
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      document.getElementById('clock').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+        <!-- Верхняя панель: Заголовок, Часы и Кнопки управления -->
+        <header class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-indigo-500/25">
+                    7В
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight leading-tight">Расписание уроков</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">2 смена • <span id="current-date-label">Загрузка...</span></p>
+                </div>
+            </div>
 
-      const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-      const dayObj = DAYS.find(d => d.key === selectedDay) || DAYS[1];
-      document.getElementById('header-meta').textContent = `2 смена • ${dayObj.full}, ${now.getDate()} ${months[now.getMonth()]}`;
+            <div class="flex items-center gap-2">
+                <!-- Текущее время -->
+                <div class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-sm font-bold tabular-nums shadow-sm" id="live-clock">
+                    00:00:00
+                </div>
 
-      const minsNow = now.getHours() * 60 + now.getMinutes();
-      const lessons = (SCHEDULE[selectedDay] || []).filter(x => x.type !== 'food');
+                <!-- Кнопка настроек подгрупп -->
+                <button onclick="toggleSettings()" aria-label="Настройки подгрупп" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-sm active:scale-95" title="Выбрать свои подгруппы">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                    </svg>
+                </button>
 
-      const badgeEl = document.getElementById('status-badge');
-      const headingEl = document.getElementById('status-heading');
-      const subEl = document.getElementById('status-sub');
+                <!-- Переключатель темы -->
+                <button onclick="toggleTheme()" aria-label="Сменить тему" class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-sm active:scale-95" title="Светлая / Тёмная тема">
+                    <!-- Иконка солнца (для тёмной темы) -->
+                    <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- Иконка луны (для светлой темы) -->
+                    <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
 
-      const currentLesson = lessons.find(l => minsNow >= toMinutes(l.start) && minsNow < toMinutes(l.end));
-      const nextLesson = lessons.find(l => minsNow < toMinutes(l.start));
+        <!-- Живой баннер статуса (Обратный отсчёт до звонка) -->
+        <section id="status-banner" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white p-5 shadow-xl shadow-indigo-500/20">
+            <!-- Декоративные круги -->
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+            <div class="absolute -left-8 -bottom-10 w-32 h-32 rounded-full bg-purple-400/20 blur-xl pointer-events-none"></div>
 
-      if (currentLesson) {
-        const left = toMinutes(currentLesson.end) - minsNow;
-        badgeEl.textContent = `Идёт ${currentLesson.num} урок`;
-        headingEl.textContent = `${currentLesson.name} (${currentLesson.room})`;
-        subEl.textContent = `До конца урока осталось ${left} мин (${currentLesson.start} – ${currentLesson.end})`;
-      } else if (nextLesson) {
-        const until = toMinutes(nextLesson.start) - minsNow;
-        badgeEl.textContent = `До начала ${nextLesson.num} урока: ${until} мин`;
-        headingEl.textContent = `Следующий: ${nextLesson.name}`;
-        subEl.textContent = `Начало в ${nextLesson.start} • ${nextLesson.room}`;
-      } else {
-        badgeEl.textContent = 'Учебный день завершён';
-        headingEl.textContent = 'Уроки на этот день закончились!';
-        subEl.textContent = 'Переключи день в панели ниже, чтобы посмотреть другое расписание';
-      }
-    }
+            <div class="relative z-10 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                    <span id="status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-slow"></span>
+                        <span id="status-badge-text">Статус дня</span>
+                    </span>
+                    <span id="status-room-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-900 shadow-sm">
+                        Каб. —
+                    </span>
+                </div>
 
-    document.getElementById('theme-btn').addEventListener('click', () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme_7v', currentTheme);
-      applyTheme();
-    });
+                <div class="mt-1">
+                    <h2 id="status-title" class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                        Загрузка расписания...
+                    </h2>
+                    <p id="status-subtitle" class="text-sm text-indigo-100/90 mt-0.5 font-medium">
+                        Определяем текущее время
+                    </p>
+                </div>
 
-    document.getElementById('subgroup-btn').addEventListener('click', () => {
-      const order = ['all', '1', '2'];
-      currentSubgroup = order[(order.indexOf(currentSubgroup) + 1) % order.length];
-      localStorage.setItem('subgroup_7v', currentSubgroup);
-      updateSubgroupLabel();
-      renderLessons();
-    });
+                <!-- Таймер и прогресс-бар -->
+                <div id="status-timer-box" class="mt-2 pt-3 border-t border-white/15 flex flex-col gap-2">
+                    <div class="flex items-baseline justify-between">
+                        <span id="timer-label" class="text-xs uppercase tracking-wider text-indigo-200 font-semibold">Осталось:</span>
+                        <span id="timer-value" class="text-2xl font-extrabold tabular-nums tracking-tight">--:--</span>
+                    </div>
+                    <!-- Полоса прогресса -->
+                    <div id="progress-container" class="w-full h-2 rounded-full bg-black/25 overflow-hidden hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-300 to-teal-200 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    applyTheme();
-    updateSubgroupLabel();
-    renderDaysBar();
-    renderLessons();
-    updateStatusCard();
-    setInterval(updateStatusCard, 1000);
-  </script>
-</body>
-</html>
+        <!-- Выдвижная панель настроек подгрупп -->
+        <section id="settings-panel" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-md transition-all">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold flex items-center gap-2">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Мои подгруппы (сохраняются)
+                </h3>
+                <button onclick="toggleSettings()" class="text-xs font-semibold text-indigo-500 hover:text-indigo-400">Готово</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <!-- Труд -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-semibold text-slate-500 dark:text-slate-400">Труд (Пн):</label>
+                    <select id="pref-trud" onchange="savePreferences()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">Обе группы</option>
+                        <option value="larionov">Ларионов В.Н. (140)</option>
+                        <option value="kryzhanovskaya">Крыжановская Т.А. (141)</option>
+                    </select>
+                </div>
+
+                <!-- Английский язык -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-semibold text-slate-500 dark:text-slate-400">Англ. язык:</label>
+                    <select id="pref-english" onchange="savePreferences()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">Обе группы</option>
+                        <option value="borzenko">Борзенко Ю.С. (221.1)</option>
+                        <option value="gadzhieva">Гаджиева З.Г. (306)</option>
+                    </select>
+                </div>
+
+                <!-- Информатика -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-semibold text-slate-500 dark:text-slate-400">Информатика:</label>
+                    <select id="pref-info" onchange="savePreferences()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="all">Обе группы</option>
+                        <option value="ostroumova">Остроумова О.В. (327)</option>
+                        <option value="klyuchnikova">Ключникова Л.М. (329)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Вкладки дней недели -->
+        <nav class="grid grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm" id="day-tabs">
+            <!-- Кнопки генерируются через JS -->
+        </nav>
+
+        <!-- Список уроков на выбранный день -->
+        <main id="schedule-list" class="flex flex-col gap-3">
+            <!-- Карточки уроков генерируются через JS -->
+        </main>
+
+        <!-- Подвал с симулятором времени для проверки -->
+        <footer class="mt-2 pt-4 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span>7В класс • Вторая смена</span>
+            </div>
+
+            <!-- Симулятор времени -->
+            <div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <label for="sim-time" class="font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1 cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Тест времени:
+                </label>
+                <input type="time" id="sim-time" onchange="setSimulatedTime(this.value)" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 rounded-lg px-2 py-0.5 font-semibold focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                <button id="reset-sim-btn" onclick="resetSimulatedTime()" class="hidden text-rose-500 hover:text-rose-400 font-bold px-1" title="Вернуть реальное время">✕</button>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        /**
+         * ПОЛНОЕ РАСПИСАНИЕ 7В КЛАССА (ВТОРАЯ СМЕНА)
+         * Включает уроки, льготное питание, время столовой и классный час.
+         */
+        const SCHEDULE_DATA = {
+            1: {
+                short: 'Пн',
+                full: 'Понедельник',
+                items: [
+                    { type: 'meal', start: '13:15', end: '13:30', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 7, start: '13:30', end: '14:05', subject: 'Разговоры о важном', teacher: 'Борзенко', room: '' },
+                    { type: 'lesson', num: 8, start: '14:10', end: '14:50', subject: 'История', teacher: 'Колтышева Е.Н.', room: '324' },
+                    { type: 'lesson', num: 9, start: '15:00', end: '15:40', subject: 'Алгебра', teacher: 'Расулов Р.А.', room: '319.1', canteen: '15:35–15:50 столовая' },
+                    {
+                        type: 'lesson', num: 10, start: '15:50', end: '16:30', subject: 'Труд', splitKey: 'trud',
+                        groups: {
+                            larionov: { teacher: 'Ларионов В.Н.', room: '140' },
+                            kryzhanovskaya: { teacher: 'Крыжановская Т.А.', room: '141' }
+                        }
+                    },
+                    {
+                        type: 'lesson', num: 11, start: '16:40', end: '17:20', subject: 'Труд', splitKey: 'trud',
+                        groups: {
+                            larionov: { teacher: 'Ларионов В.Н.', room: '140' },
+                            kryzhanovskaya: { teacher: 'Крыжановская Т.А.', room: '141' }
+                        }
+                    },
+                    { type: 'lesson', num: 12, start: '17:25', end: '18:05', subject: 'ИЗО', teacher: 'Зозуля О.В.', room: '330' },
+                    { type: 'lesson', num: 13, start: '18:10', end: '18:50', subject: 'Физ.культ.', teacher: 'Шахова Е.А.', room: '100' }
+                ]
+            },
+            2: {
+                short: 'Вт',
+                full: 'Вторник',
+                items: [
+                    { type: 'lesson', num: 7, start: '13:25', end: '14:05', subject: 'География', teacher: 'Марченко Е.В.', room: '203с' },
+                    { type: 'meal', start: '14:00', end: '14:15', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 8, start: '14:15', end: '14:55', subject: 'История', teacher: 'Колтышева Е.Н.', room: '324' },
+                    { type: 'lesson', num: 9, start: '15:05', end: '15:45', subject: 'Геометрия', teacher: 'Расулов Р.А.', room: '319.1', canteen: '15:40–15:55 столовая' },
+                    { type: 'lesson', num: 10, start: '15:55', end: '16:35', subject: 'Рус. язык', teacher: 'Ендураева В.С.', room: '326' },
+                    { type: 'lesson', num: 11, start: '16:45', end: '17:25', subject: 'Музыка', teacher: 'Мельникова А.В.', room: '317' },
+                    { type: 'lesson', num: 12, start: '17:30', end: '18:10', subject: 'Физика', teacher: 'Артамонова О.М.', room: '219' },
+                    { type: 'lesson', num: 13, start: '18:15', end: '18:55', subject: 'ЭК рус.яз', teacher: 'Ендураева В.С.', room: '326' }
+                ]
+            },
+            3: {
+                short: 'Ср',
+                full: 'Среда',
+                items: [
+                    { type: 'lesson', num: 7, start: '13:00', end: '13:40', subject: 'ВиС', teacher: 'Расулов Р.А.', room: '319.1' },
+                    { type: 'meal', start: '13:35', end: '13:50', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 8, start: '13:50', end: '14:30', subject: 'Рус. язык', teacher: 'Ендураева В.С.', room: '326' },
+                    { type: 'event', start: '14:35', end: '14:55', title: 'Классный час (2 смена)', room: '221.1', teacher: '' },
+                    { type: 'lesson', num: 9, start: '15:00', end: '15:40', subject: 'Литерат', teacher: 'Ендураева В.С.', room: '326', canteen: '15:35–15:50 столовая' },
+                    { type: 'lesson', num: 10, start: '15:50', end: '16:30', subject: 'Физика', teacher: 'Артамонова О.М.', room: '221' },
+                    { type: 'lesson', num: 11, start: '16:40', end: '17:20', subject: 'Алгебра', teacher: 'Расулов Р.А.', room: '319.1' },
+                    {
+                        type: 'lesson', num: 12, start: '17:30', end: '18:10', subject: 'Англ. яз', splitKey: 'english',
+                        groups: {
+                            borzenko: { teacher: 'Борзенко Ю.С.', room: '221.1' },
+                            gadzhieva: { teacher: 'Гаджиева З.Г.', room: '306' }
+                        }
+                    },
+                    { type: 'lesson', num: 13, start: '18:15', end: '18:55', subject: 'Физ.культ.', teacher: 'Шахова Е.А.', room: '204с' }
+                ]
+            },
+            4: {
+                short: 'Чт',
+                full: 'Четверг',
+                items: [
+                    {
+                        type: 'lesson', num: 7, start: '13:00', end: '13:40', subject: 'Англ. яз', splitKey: 'english',
+                        groups: {
+                            borzenko: { teacher: 'Борзенко Ю.С.', room: '221.1' },
+                            gadzhieva: { teacher: 'Гаджиева З.Г.', room: '306' }
+                        }
+                    },
+                    { type: 'meal', start: '13:35', end: '13:50', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    { type: 'lesson', num: 8, start: '13:50', end: '14:30', subject: 'История', teacher: 'Колтышева Е.Н.', room: '324' },
+                    { type: 'lesson', num: 9, start: '14:40', end: '15:20', subject: 'Рус. язык', teacher: 'Ендураева В.С.', room: '326', canteen: '15:15–15:30 столовая' },
+                    {
+                        type: 'lesson', num: 10, start: '15:30', end: '16:10', subject: 'Информ.', splitKey: 'info',
+                        groups: {
+                            ostroumova: { teacher: 'Остроумова О.В.', room: '327' },
+                            klyuchnikova: { teacher: 'Ключникова Л.М.', room: '329' }
+                        }
+                    },
+                    { type: 'lesson', num: 11, start: '16:20', end: '17:00', subject: 'Литерат', teacher: 'Ендураева В.С.', room: '326' },
+                    { type: 'lesson', num: 12, start: '17:10', end: '17:50', subject: 'Геометрия', teacher: 'Расулов Р.А.', room: '319.1' }
+                ]
+            },
+            5: {
+                short: 'Пт',
+                full: 'Пятница',
+                items: [
+                    { type: 'meal', start: '13:35', end: '13:50', title: 'Льготное питание', room: 'Столовая', teacher: '' },
+                    {
+                        type: 'lesson', num: 8, start: '13:50', end: '14:30', subject: 'Англ. яз', splitKey: 'english',
+                        groups: {
+                 

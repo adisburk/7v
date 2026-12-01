@@ -1,0 +1,26 @@
+{
+  "id": "raspisanie-7v-v2",
+  "name": "Расписание 7В — Вторая смена",
+  "short_name": "Расписание 7В",
+  "description": "Расписание уроков, звонков, питания и подгрупп 7В класса (2 смена)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

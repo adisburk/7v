@@ -1282,7 +1282,7 @@
 
             if (userReactionId) {
                 const chosen = REACTIONS.find((r) => r.id === userReactionId);
-                statusLabel.textContent = `Ваша реакция: ${chosen ? chosen.emoji : ''} (нажмите ещё раз, чтобы отменить или сменить)`;
+                statusLabel.textContent = `Ваша реакция: ${chosen ? chosen.emoji : ''}`;
                 statusLabel.classList.add('voted');
             } else {
                 statusLabel.textContent = 'Можно отменить или сменить реакцию';
